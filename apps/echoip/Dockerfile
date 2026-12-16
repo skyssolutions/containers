@@ -14,7 +14,7 @@ ENV GO111MODULE=on CGO_ENABLED=0
 RUN make
 
 # Run
-FROM registry.skysolutions.fi/docker.io/debian:bookworm
+FROM registry.skysolutions.fi/docker.io/debian:trixie
 EXPOSE 8080
 
 COPY --from=build /go/bin/echoip /opt/echoip/
