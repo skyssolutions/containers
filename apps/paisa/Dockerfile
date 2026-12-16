@@ -5,7 +5,7 @@ ARG CHANNEL
 ARG PAISA_REPO=https://github.com/ananthakumaran/paisa.git
 
 # Web build stage
-FROM registry.skysolutions.fi/docker.io/node:22-alpine3.21 as web
+FROM registry.skysolutions.fi/docker.io/node:24-alpine3.21 as web
 ARG VERSION
 ARG REVISION
 ARG PAISA_REPO
