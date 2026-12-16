@@ -1,4 +1,4 @@
-FROM registry.skysolutions.fi/docker.io/alpine:3.19 as builder
+FROM registry.skysolutions.fi/docker.io/alpine:3.25 as builder
 
 ARG TARGETPLATFORM
 ARG VERSION
@@ -215,7 +215,7 @@ RUN \
     && make DESTDIR=/tmp/comskip-build install
 
 
-FROM registry.skysolutions.fi/docker.io/alpine:3.17.3
+FROM registry.skysolutions.fi/docker.io/alpine:3.25.0
 
 ARG TARGETPLATFORM
 ARG VERSION
