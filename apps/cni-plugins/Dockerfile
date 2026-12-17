@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/alpine:3.24.1
+FROM public.ecr.aws/docker/library/alpine:3.25.1
 USER root
 ARG TARGETARCH
 ARG VERSION
