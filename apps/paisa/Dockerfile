@@ -55,7 +55,7 @@ RUN CGO_ENABLED=1 go build \
     -o paisa
 
 # Final runtime stage
-FROM registry.skysolutions.fi/docker.io/alpine:3.21
+FROM registry.skysolutions.fi/docker.io/alpine:3.25
 
 # Install runtime dependencies
 RUN apk --no-cache add ca-certificates ledger hledger
