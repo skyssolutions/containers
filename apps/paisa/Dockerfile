@@ -26,7 +26,7 @@ RUN git checkout "v${VERSION}"
 RUN npm install && npm run build
 
 # Go build stage
-FROM registry.skysolutions.fi/docker.io/golang:1.24-alpine3.21 as go
+FROM registry.skysolutions.fi/docker.io/golang:1.25-alpine3.21 as go
 ARG VERSION
 ARG REVISION
 ARG PAISA_REPO
