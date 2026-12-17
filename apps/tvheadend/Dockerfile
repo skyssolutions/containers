@@ -1,3 +1,30 @@
+FROM registry.skysolutions.fi/docker.io/alpine:3.25 AS picons
+
+RUN \
+    apk add --no-cache \
+        bash \
+        bzip2 \
+        coreutils \
+        git \
+        gzip \
+        imagemagick \
+        librsvg \
+        pngquant \
+        rsvg-convert \
+        sed \
+        tar \
+        util-linux
+
+WORKDIR /usr/src/picons
+RUN \
+    git clone --depth 1 https://github.com/picons/picons.git . \
+    && ./2-build-picons.sh utf8snp-full \
+    && mkdir -p /app/picons \
+    && archive="$(find build-output/binaries-utf8snp-full -maxdepth 1 -type f -name '*.hardlink.tar.bz2' -print -quit)" \
+    && test -n "${archive}" \
+    && tar -xjf "${archive}" -C /app/picons --strip-components=1 \
+    && test -n "$(find /app/picons -type f -name '*.png' -print -quit)"
+
 FROM registry.skysolutions.fi/docker.io/alpine:3.25 AS builder
 
 ARG TARGETPLATFORM
@@ -307,11 +334,9 @@ RUN \
         zlib \
         bash
 
+COPY --from=picons --chown=root:root /app/picons/ /app/picons/
+
 RUN \
-    mkdir -p /app/picons \
-    && curl -fsSL "https://lsio-ci.ams3.digitaloceanspaces.com/picons/picons.tar.bz2" \
-        | tar xjf - -C /app/picons \
-    && \
     chown -R root:root /app \
     && chmod -R 755 /app \
     && rm -rf /tmp/*
