@@ -1,3 +1,5 @@
+FROM ghcr.io/linuxserver/picons-builder AS picons
+
 FROM registry.skysolutions.fi/docker.io/alpine:3.25 AS builder
 
 ARG TARGETPLATFORM
@@ -307,10 +309,11 @@ RUN \
         zlib \
         bash
 
+COPY --from=picons /picons.tar.bz2 /tmp/picons.tar.bz2
+
 RUN \
     mkdir -p /app/picons \
-    && curl -fsSL "https://lsio-ci.ams3.digitaloceanspaces.com/picons/picons.tar.bz2" \
-        | tar xjf - -C /app/picons \
+    && tar xjf /tmp/picons.tar.bz2 -C /app/picons \
     && \
     chown -R root:root /app \
     && chmod -R 755 /app \
