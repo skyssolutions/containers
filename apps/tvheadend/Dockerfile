@@ -1,4 +1,4 @@
-FROM registry.skysolutions.fi/docker.io/alpine:3.19 as builder
+FROM registry.skysolutions.fi/docker.io/alpine:3.25 AS builder
 
 ARG TARGETPLATFORM
 ARG VERSION
@@ -27,7 +27,7 @@ RUN \
         cmake \
         coreutils \
         curl \
-        ffmpeg4-dev \
+        ffmpeg-dev \
         file \
         findutils \
         g++ \
@@ -113,9 +113,6 @@ RUN \
         x264-dev \
         x265-dev \
         zlib-dev
-
-RUN \
-    apk add --no-cache perl-soap-lite --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing
 
 RUN \
     rm -rf /usr/include/iconv.h \
@@ -215,7 +212,7 @@ RUN \
     && make DESTDIR=/tmp/comskip-build install
 
 
-FROM registry.skysolutions.fi/docker.io/alpine:3.17.3
+FROM registry.skysolutions.fi/docker.io/alpine:3.25
 
 ARG TARGETPLATFORM
 ARG VERSION
@@ -234,15 +231,13 @@ RUN \
         bsd-compat-headers \
         bzip2 \
         curl \
-        ffmpeg4 \
-        ffmpeg4-libs \
+        ffmpeg \
+        ffmpeg-libs \
         gnu-libiconv \
         gzip \
-        libcrypto1.1 \
         libcurl \
         libdvbcsa \
         libhdhomerun-libs \
-        libssl1.1 \
         libvpx \
         libxml2 \
         libxslt \
@@ -311,9 +306,6 @@ RUN \
         x265 \
         zlib \
         bash
-
-RUN \
-    apk add --no-cache perl-soap-lite --repository=https://dl-cdn.alpinelinux.org/alpine/edge/testing
 
 RUN \
     mkdir -p /app/picons \
